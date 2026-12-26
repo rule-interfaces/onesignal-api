@@ -9,21 +9,17 @@
     import OneSignal
     import OneSignal_HTTP_Client
     import OneSignal_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Synchronization
     import Testing
 
-    extension OneSignal.Token {
-        @Suite
-        struct Test {
-            @Suite
-            struct Integration {}
-        }
-    }
+    @Suite
+    struct `OneSignal Tests` {}
 
-    extension OneSignal.Token.Test.Integration {
+    extension `OneSignal Tests` {
         static let message = OneSignal.API.Notifications.Request.Create(appId: "app", includedSegments: ["Subscribed Users"], contents: .init(en: "Hello."))
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a notification is a POST of JSON to OneSignal's origin with the key`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -48,7 +44,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an export asks for its app in the query`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -73,7 +69,7 @@
         }
 
         @Test(
-            .timeLimit(.minutes(1)),
+            .hang,
             arguments: [
                 #"{"errors":["no recipients"]}"#,
                 #"{"errors":[{"code":"invalid","title":"no recipients"}]}"#,

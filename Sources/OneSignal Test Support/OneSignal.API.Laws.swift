@@ -1,7 +1,6 @@
 public import OneSignal
 
 extension OneSignal.API {
-    @frozen
     public enum Laws {}
 }
 

@@ -33,6 +33,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -89,8 +90,7 @@ let package = Package(
         .target(
             name: "OneSignal Test Support",
             dependencies: [
-                .target(name: "OneSignal"),
-                .product(name: "Interface Test Support", package: "interface"),
+                .target(name: "OneSignal")
             ]
         ),
         .executableTarget(
@@ -100,7 +100,7 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "OneSignal Tests",
+            name: "OneSignal Test Support Tests",
             dependencies: [
                 .target(name: "OneSignal"),
                 .product(name: "Byte", package: "byte"),
@@ -120,6 +120,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

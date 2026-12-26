@@ -3,13 +3,8 @@ import JSON
 import OneSignal
 import Testing
 
-extension OneSignal {
-    @Suite
-    struct Test {
-        @Suite
-        struct Unit {}
-    }
-}
+@Suite
+struct `OneSignal.API Tests` {}
 
 private func written<Value: JSON.Coded>(_ type: Value.Type, _ text: Swift.String) throws(JSON.Error) -> (read: JSON, written: JSON) {
     let bytes = text.utf8.map(Byte.init(bitPattern:))
@@ -29,7 +24,7 @@ private func equivalent(_ first: JSON, _ second: JSON) -> Swift.Bool {
     return first == second
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of App is read and written whole`() throws {
         let example = try written(
@@ -41,7 +36,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of LanguageStringMap is read and written whole`() throws {
         let example = try written(
@@ -53,7 +48,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of NotificationSlice without its placeholders is read and written whole`() throws {
         let example = try written(OneSignal.NotificationSlice.self, ##"{"offset":6,"time_offset":"time_offset","total_count":0,"limit":1,"next_time_offset":"next_time_offset","notifications":[]}"##)
@@ -62,7 +57,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of Purchase is read and written whole`() throws {
         let example = try written(OneSignal.Purchase.self, ##"{"amount":"0.99","iso":"USD","count":2,"sku":"com.example.coins100"}"##)
@@ -71,7 +66,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of OutcomeData is read and written whole`() throws {
         let example = try written(OneSignal.OutcomeData.self, ##"{"aggregation":"sum","id":"id","value":0}"##)
@@ -80,7 +75,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of OutcomesData is read and written whole`() throws {
         let example = try written(OneSignal.OutcomesData.self, ##"{"outcomes":[{"aggregation":"sum","id":"id","value":0},{"aggregation":"sum","id":"id","value":0}]}"##)
@@ -89,7 +84,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of Segment without its placeholders is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.Segments.Request.Create.self, ##"{"name":"Inactive 30 days","id":"d5d4d1a8-1c9e-42fb-b3f2-56d3a5a9a8b7","filters":[]}"##)
@@ -98,7 +93,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of SegmentData is read and written whole`() throws {
         let example = try written(OneSignal.SegmentData.self, ##"{"is_active":true,"updated_at":"updated_at","read_only":true,"name":"name","created_at":"created_at","id":"id","app_id":"app_id"}"##)
@@ -107,7 +102,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of GetSegmentsSuccessResponse is read and written whole`() throws {
         let example = try written(
@@ -119,7 +114,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of SegmentDetails without its placeholders is read and written whole`() throws {
         let example = try written(OneSignal.SegmentDetails.self, ##"{"name":"name","description":"description","created_at":6,"id":"id","source":"default","filters":[]}"##)
@@ -128,7 +123,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of GetSegmentSuccessResponse without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -140,7 +135,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateSegmentRequest without its placeholders is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.Segments.Request.Update.self, ##"{"name":"name","description":"description","filters":[]}"##)
@@ -149,7 +144,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateSegmentSuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.UpdateSegmentSuccessResponse.self, ##"{"success":true,"id":"id"}"##)
@@ -158,7 +153,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateLiveActivityRequest is read and written whole`() throws {
         let example = try written(
@@ -170,7 +165,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of PropertiesObject is read and written whole`() throws {
         let example = try written(
@@ -182,7 +177,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of PropertiesDeltas is read and written whole`() throws {
         let example = try written(
@@ -194,7 +189,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of Subscription is read and written whole`() throws {
         let example = try written(
@@ -206,7 +201,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of User is read and written whole`() throws {
         let example = try written(
@@ -218,7 +213,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateUserRequest is read and written whole`() throws {
         let example = try written(
@@ -230,7 +225,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateNotificationSuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.CreateNotificationSuccessResponse.self, ##"{"external_id":"external_id","id":"id","errors":""}"##)
@@ -239,7 +234,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EstimateNotificationRecipientsSuccessResponse is read and written whole`() throws {
         let example = try written(
@@ -251,7 +246,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailReputationResponse is read and written whole`() throws {
         let example = try written(
@@ -263,7 +258,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailReputationWindow is read and written whole`() throws {
         let example = try written(OneSignal.EmailReputationWindow.self, ##"{"bounce_rate":0.02,"complaint_rate":0.001}"##)
@@ -272,7 +267,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailProviderMetricsResponse is read and written whole`() throws {
         let example = try written(
@@ -284,7 +279,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailProviderMetrics is read and written whole`() throws {
         let example = try written(
@@ -296,7 +291,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailMetrics is read and written whole`() throws {
         let example = try written(OneSignal.EmailMetrics.self, ##"{"unique_opened":35,"complained":1,"delivered":95,"opened":40,"failed":5,"bounced":3,"sent":100,"clicked":10,"unique_clicked":8}"##)
@@ -305,7 +300,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailProviderMetricsTimeseriesResponse is read and written whole`() throws {
         let example = try written(
@@ -317,7 +312,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of EmailProviderMetricsEvent is read and written whole`() throws {
         let example = try written(
@@ -329,7 +324,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of GenericSuccessBoolResponse is read and written whole`() throws {
         let example = try written(OneSignal.GenericSuccessBoolResponse.self, ##"{"success":true}"##)
@@ -338,7 +333,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of NotificationHistorySuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.NotificationHistorySuccessResponse.self, ##"{"success":true,"destination_url":"destination_url"}"##)
@@ -347,7 +342,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateSegmentSuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.CreateSegmentSuccessResponse.self, ##"{"success":true,"id":"id"}"##)
@@ -356,7 +351,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of ExportSubscriptionsSuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.ExportSubscriptionsSuccessResponse.self, ##"{"csv_file_url":"csv_file_url"}"##)
@@ -365,7 +360,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateLiveActivitySuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.UpdateLiveActivitySuccessResponse.self, ##"{"id":"id"}"##)
@@ -374,7 +369,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of StartLiveActivityRequest without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -386,7 +381,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of StartLiveActivitySuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.StartLiveActivitySuccessResponse.self, ##"{"notification_id":"notification_id"}"##)
@@ -395,7 +390,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateTemplateRequest is read and written whole`() throws {
         let example = try written(
@@ -407,7 +402,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateTemplateRequest is read and written whole`() throws {
         let example = try written(
@@ -419,7 +414,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of TemplateResource is read and written whole`() throws {
         let example = try written(
@@ -431,7 +426,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of TemplatesListResponse is read and written whole`() throws {
         let example = try written(
@@ -443,7 +438,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CopyTemplateRequest is read and written whole`() throws {
         let example = try written(OneSignal.API.Templates.Request.CopyToApp.self, ##"{"target_app_id":"target_app_id"}"##)
@@ -452,7 +447,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of PropertiesBody is read and written whole`() throws {
         let example = try written(
@@ -464,7 +459,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of SubscriptionBody is read and written whole`() throws {
         let example = try written(
@@ -476,7 +471,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of TransferSubscriptionRequestBody is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.Subscriptions.Owner.Request.Update.self, ##"{"identity":{"key":"identity"}}"##)
@@ -485,7 +480,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UserIdentityBody is read and written whole`() throws {
         let example = try written(OneSignal.UserIdentityBody.self, ##"{"identity":{"external_id":"YOUR_USER_EXTERNAL_ID"}}"##)
@@ -494,7 +489,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of ExportEventsSuccessResponse is read and written whole`() throws {
         let example = try written(OneSignal.ExportEventsSuccessResponse.self, ##"{"csv_file_url":"csv_file_url"}"##)
@@ -503,7 +498,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CustomEvent is read and written whole`() throws {
         let example = try written(
@@ -515,7 +510,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CustomEventsRequest is read and written whole`() throws {
         let example = try written(
@@ -527,7 +522,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of ApiKeyToken is read and written whole`() throws {
         let example = try written(
@@ -539,7 +534,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of ApiKeyTokensListResponse is read and written whole`() throws {
         let example = try written(
@@ -551,7 +546,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateApiKeyRequest is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.Auth.Tokens.Request.Create.self, ##"{"name":"name","ip_allowlist_mode":"disabled","ip_allowlist":["ip_allowlist","ip_allowlist"]}"##)
@@ -560,7 +555,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateApiKeyResponse is read and written whole`() throws {
         let example = try written(OneSignal.CreateApiKeyResponse.self, ##"{"token_id":"token_id","formatted_token":"formatted_token"}"##)
@@ -569,7 +564,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateApiKeyRequest is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.Auth.Tokens.Request.Update.self, ##"{"name":"name","ip_allowlist_mode":"disabled","ip_allowlist":["ip_allowlist","ip_allowlist"]}"##)
@@ -578,7 +573,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of AuditLogActor is read and written whole`() throws {
         let example = try written(OneSignal.AuditLogActor.self, ##"{"metadata":"{}","name":"name","id":"id","type":"type","email":"email"}"##)
@@ -587,7 +582,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of AuditLogTarget is read and written whole`() throws {
         let example = try written(OneSignal.AuditLogTarget.self, ##"{"metadata":"{}","name":"name","id":"id","type":"type"}"##)
@@ -596,7 +591,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of AuditLogContext is read and written whole`() throws {
         let example = try written(OneSignal.AuditLogContext.self, ##"{"country":"country","metadata":"{}","ip":"ip","user_agent":"user_agent"}"##)
@@ -605,7 +600,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of AuditLogEvent is read and written whole`() throws {
         let example = try written(
@@ -617,7 +612,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of ListAuditLogsSuccessResponse is read and written whole`() throws {
         let example = try written(
@@ -629,7 +624,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneySchedule is read and written whole`() throws {
         let example = try written(OneSignal.JourneySchedule.self, ##"{"start_at":"start_at","error":"error","stop_at":"stop_at"}"##)
@@ -638,7 +633,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyReentryRules is read and written whole`() throws {
         let example = try written(OneSignal.JourneyReentryRules.self, ##"{"duration_seconds":600}"##)
@@ -647,7 +642,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyEventAttribute is read and written whole`() throws {
         let example = try written(OneSignal.JourneyEventAttribute.self, ##"{"value":"value","key":"key","operator":"equal"}"##)
@@ -656,7 +651,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyAudience is read and written whole`() throws {
         let example = try written(
@@ -668,7 +663,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyEarlyExit is read and written whole`() throws {
         let example = try written(
@@ -680,7 +675,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyTimeWindow without its placeholders is read and written whole`() throws {
         let example = try written(OneSignal.JourneyTimeWindow.self, ##"{"day_of_week":4}"##)
@@ -689,7 +684,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyCondition is read and written whole`() throws {
         let example = try written(
@@ -701,7 +696,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyWaitUntilExpiration is read and written whole`() throws {
         let example = try written(OneSignal.JourneyWaitUntilExpiration.self, ##"{"duration_seconds":17789868,"exits":true}"##)
@@ -710,7 +705,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyNode without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -722,7 +717,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyBranch without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -734,7 +729,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of Journey without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -746,7 +741,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyListAudience is read and written whole`() throws {
         let example = try written(OneSignal.JourneyListAudience.self, ##"{"kind":"segment"}"##)
@@ -755,7 +750,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyListItem is read and written whole`() throws {
         let example = try written(
@@ -767,7 +762,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyListResponse is read and written whole`() throws {
         let example = try written(
@@ -779,7 +774,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateJourneyRequest without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -791,7 +786,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of DuplicateJourneyOverrides without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -803,7 +798,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of DuplicateJourneyRequest without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -815,7 +810,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateJourneyRequest without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -827,7 +822,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateJourneyNodeRequest without its placeholders is read and written whole`() throws {
         let example = try written(
@@ -839,7 +834,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyMessageStats is read and written whole`() throws {
         let example = try written(OneSignal.JourneyMessageStats.self, ##"{"totals":{"key":7.061401241503109}}"##)
@@ -848,7 +843,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyNodeStats is read and written whole`() throws {
         let example = try written(OneSignal.JourneyNodeStats.self, ##"{"waiting":5,"kind":"wait","exited_early":2,"message_stats":{"totals":{"key":7.061401241503109}},"completed":5}"##)
@@ -857,7 +852,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyBranchStats is read and written whole`() throws {
         let example = try written(OneSignal.JourneyBranchStats.self, ##"{"completed":9}"##)
@@ -866,7 +861,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneyStats is read and written whole`() throws {
         let example = try written(
@@ -878,7 +873,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of JourneySchemaResponse is read and written whole`() throws {
         let example = try written(OneSignal.JourneySchemaResponse.self, ##"{"schema":{"key":""},"document":"body","operation":"create"}"##)
@@ -887,7 +882,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageTriggerCondition is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageTriggerCondition.self, ##"{"kind":"custom","property":"property","id":"id","value":"","operator":"greater"}"##)
@@ -896,7 +891,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageTriggerSet is read and written whole`() throws {
         let example = try written(
@@ -908,7 +903,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageListItem is read and written whole`() throws {
         let example = try written(
@@ -920,7 +915,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageDetail is read and written whole`() throws {
         let example = try written(
@@ -932,7 +927,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageListPayload is read and written whole`() throws {
         let example = try written(
@@ -944,7 +939,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageListResponse is read and written whole`() throws {
         let example = try written(
@@ -956,7 +951,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageDetailResponse is read and written whole`() throws {
         let example = try written(
@@ -968,7 +963,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageIdPayload is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageIdPayload.self, ##"{"id":"id"}"##)
@@ -977,7 +972,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageIdResponse is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageIdResponse.self, ##"{"payload":{"id":"id"},"success":true}"##)
@@ -986,7 +981,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageDeleteResponse is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageDeleteResponse.self, ##"{"payload":{"success":true},"success":true}"##)
@@ -995,7 +990,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageStatusPayload is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageStatusPayload.self, ##"{"status":"scheduled"}"##)
@@ -1004,7 +999,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageStatusResponse is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageStatusResponse.self, ##"{"payload":{"status":"scheduled"},"success":true}"##)
@@ -1013,7 +1008,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageStatsRow is read and written whole`() throws {
         let example = try written(OneSignal.InAppMessageStatsRow.self, ##"{"page_name":"page_name","clicks":6,"impressions":0,"element_name":"element_name"}"##)
@@ -1022,7 +1017,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageStatsPayload is read and written whole`() throws {
         let example = try written(
@@ -1034,7 +1029,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of InAppMessageStatsResponse is read and written whole`() throws {
         let example = try written(
@@ -1046,7 +1041,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateInAppMessageInput is read and written whole`() throws {
         let example = try written(
@@ -1058,7 +1053,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of CreateInAppMessageRequest is read and written whole`() throws {
         let example = try written(
@@ -1070,7 +1065,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateInAppMessageInput is read and written whole`() throws {
         let example = try written(
@@ -1082,7 +1077,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of UpdateInAppMessageRequest is read and written whole`() throws {
         let example = try written(
@@ -1094,7 +1089,7 @@ extension OneSignal.Test.Unit {
     }
 }
 
-extension OneSignal.Test.Unit {
+extension `OneSignal.API Tests` {
     @Test
     func `the description's example of SetInAppMessageEnabledRequest is read and written whole`() throws {
         let example = try written(OneSignal.API.Apps.InAppMessages.SetEnabled.Request.Replace.self, ##"{"enabled":true}"##)
