@@ -39,15 +39,10 @@ let package = Package(
         .target(
             name: "OneSignal Types",
             dependencies: [
-                .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
@@ -56,6 +51,7 @@ let package = Package(
         .target(
             name: "OneSignal",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .target(name: "OneSignal Types"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),

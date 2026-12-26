@@ -1,4 +1,5 @@
 public import IETF_RFC_9110
+public import OneSignal_Types
 
 extension OneSignal {
     @frozen public enum Failure: Swift.Error, Hashable, Sendable {

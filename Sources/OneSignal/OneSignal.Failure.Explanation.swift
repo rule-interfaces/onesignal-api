@@ -1,5 +1,6 @@
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
 extension OneSignal.Failure {
     @Coded(keys: .snake, nulls: .omitted)

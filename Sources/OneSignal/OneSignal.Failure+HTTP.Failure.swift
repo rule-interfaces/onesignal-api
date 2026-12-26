@@ -1,6 +1,7 @@
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Interface
+public import OneSignal_Types
 
 extension OneSignal.Failure: HTTP.Failure {
     public static var refusal: Refusal { Refusal() }
