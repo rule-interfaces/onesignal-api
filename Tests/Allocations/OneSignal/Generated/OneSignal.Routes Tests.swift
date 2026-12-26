@@ -19,13 +19,13 @@
             Self.record("OneSignalContracts.API.Apps.Segments.Update.route", expected: 3) { Benchmark.consume(OneSignalContracts.API.Apps.Segments.Update.route) }
             Self.record("OneSignalContracts.API.Apps.Segments.Delete.route", expected: 3) { Benchmark.consume(OneSignalContracts.API.Apps.Segments.Delete.route) }
             Self.record("OneSignalContracts.API.Apps.Outcomes.Get.route", expected: 3) { Benchmark.consume(OneSignalContracts.API.Apps.Outcomes.Get.route) }
-            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.DeliveryMetrics.Get.route", expected: 3) {
+            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.DeliveryMetrics.Get.route", expected: 4) {
                 Benchmark.consume(OneSignalContracts.API.Apps.EmailAnalytics.DeliveryMetrics.Get.route)
             }
-            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetrics.Get.route", expected: 3) {
+            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetrics.Get.route", expected: 4) {
                 Benchmark.consume(OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetrics.Get.route)
             }
-            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Get.route", expected: 3) {
+            Self.record("OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Get.route", expected: 4) {
                 Benchmark.consume(OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Get.route)
             }
             Self.record("OneSignalContracts.API.Apps.Activities.Activity.Update.route", expected: 3) { Benchmark.consume(OneSignalContracts.API.Apps.Activities.Activity.Update.route) }

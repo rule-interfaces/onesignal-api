@@ -31,7 +31,7 @@ extension OneSignal.Path.Templates {
         emailSubject: String? = nil,
         emailBody: String? = nil,
         emailBcc: [String]? = nil,
-        isSMS: Bool? = nil,
+        isSms: Bool? = nil,
         dynamicContent: String? = nil
     ) async throws(OneSignal.Failure) -> OneSignal.TemplateResource {
         try await self.contract.templates.create(
@@ -45,7 +45,7 @@ extension OneSignal.Path.Templates {
                 emailSubject: emailSubject,
                 emailBody: emailBody,
                 emailBcc: emailBcc,
-                isSMS: isSMS,
+                isSms: isSms,
                 dynamicContent: dynamicContent
             )
         )

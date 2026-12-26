@@ -152,7 +152,7 @@ extension OneSignalContracts.API.Notifications.Request {
         @Named("isSafari")
         public var isSafari: Bool?
         @Named("isWP_WNS")
-        public var isWPWNS: Bool?
+        public var isWpWns: Bool?
         @Named("isAdm")
         public var isAdm: Bool?
         @Named("isChrome")
@@ -279,7 +279,7 @@ extension OneSignalContracts.API.Notifications.Request {
             isChromeWeb: Bool? = nil,
             isFirefox: Bool? = nil,
             isSafari: Bool? = nil,
-            isWPWNS: Bool? = nil,
+            isWpWns: Bool? = nil,
             isAdm: Bool? = nil,
             isChrome: Bool? = nil,
             externalId: String? = nil,
@@ -401,7 +401,7 @@ extension OneSignalContracts.API.Notifications.Request {
             self.isChromeWeb = isChromeWeb
             self.isFirefox = isFirefox
             self.isSafari = isSafari
-            self.isWPWNS = isWPWNS
+            self.isWpWns = isWpWns
             self.isAdm = isAdm
             self.isChrome = isChrome
             self.externalId = externalId

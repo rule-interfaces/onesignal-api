@@ -133,7 +133,7 @@ extension OneSignalContracts.API.Templates.Request {
         public var emailBody: String?
         public var emailBcc: [String]?
         @Named("isSMS")
-        public var isSMS: Bool?
+        public var isSms: Bool?
         public var dynamicContent: String?
 
         public init(
@@ -146,7 +146,7 @@ extension OneSignalContracts.API.Templates.Request {
             emailSubject: String? = nil,
             emailBody: String? = nil,
             emailBcc: [String]? = nil,
-            isSMS: Bool? = nil,
+            isSms: Bool? = nil,
             dynamicContent: String? = nil
         ) {
             self.appId = appId
@@ -158,7 +158,7 @@ extension OneSignalContracts.API.Templates.Request {
             self.emailSubject = emailSubject
             self.emailBody = emailBody
             self.emailBcc = emailBcc
-            self.isSMS = isSMS
+            self.isSms = isSms
             self.dynamicContent = dynamicContent
         }
     }
@@ -199,7 +199,7 @@ extension OneSignalContracts.API.Templates.Request {
         public var emailBody: String?
         public var emailBcc: [String]?
         @Named("isSMS")
-        public var isSMS: Bool?
+        public var isSms: Bool?
         public var dynamicContent: String?
 
         public init(
@@ -211,7 +211,7 @@ extension OneSignalContracts.API.Templates.Request {
             emailSubject: String? = nil,
             emailBody: String? = nil,
             emailBcc: [String]? = nil,
-            isSMS: Bool? = nil,
+            isSms: Bool? = nil,
             dynamicContent: String? = nil
         ) {
             self.name = name
@@ -222,7 +222,7 @@ extension OneSignalContracts.API.Templates.Request {
             self.emailSubject = emailSubject
             self.emailBody = emailBody
             self.emailBcc = emailBcc
-            self.isSMS = isSMS
+            self.isSms = isSms
             self.dynamicContent = dynamicContent
         }
     }
