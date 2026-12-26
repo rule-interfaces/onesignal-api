@@ -1,40 +1,44 @@
+public import Coder
 import Coder_Macros
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Apps: Apps.Interface, Sendable {
         public protocol Interface {
-            var segments: OneSignal.API.Apps.Segments { get }
-            var outcomes: OneSignal.API.Apps.Outcomes { get }
-            var emailAnalytics: OneSignal.API.Apps.EmailAnalytics { get }
-            var activities: OneSignal.API.Apps.Activities { get }
-            var liveActivities: OneSignal.API.Apps.LiveActivities { get }
-            var users: OneSignal.API.Apps.Users { get }
-            var subscriptions: OneSignal.API.Apps.Subscriptions { get }
-            var subscriptionsByToken: OneSignal.API.Apps.SubscriptionsByToken { get }
-            var notifications: OneSignal.API.Apps.Notifications { get }
-            var auth: OneSignal.API.Apps.Auth { get }
-            var journeys: OneSignal.API.Apps.Journeys { get }
-            var inAppMessages: OneSignal.API.Apps.InAppMessages { get }
+            var segments: OneSignalContracts.API.Apps.Segments { get }
+            var outcomes: OneSignalContracts.API.Apps.Outcomes { get }
+            var emailAnalytics: OneSignalContracts.API.Apps.EmailAnalytics { get }
+            var activities: OneSignalContracts.API.Apps.Activities { get }
+            var liveActivities: OneSignalContracts.API.Apps.LiveActivities { get }
+            var users: OneSignalContracts.API.Apps.Users { get }
+            var subscriptions: OneSignalContracts.API.Apps.Subscriptions { get }
+            var subscriptionsByToken: OneSignalContracts.API.Apps.SubscriptionsByToken { get }
+            var notifications: OneSignalContracts.API.Apps.Notifications { get }
+            var auth: OneSignalContracts.API.Apps.Auth { get }
+            var journeys: OneSignalContracts.API.Apps.Journeys { get }
+            var inAppMessages: OneSignalContracts.API.Apps.InAppMessages { get }
             func list() async throws(OneSignal.Failure) -> [OneSignal.App]
-            func create(_ request: OneSignal.API.Apps.Request.Create) async throws(OneSignal.Failure) -> OneSignal.App
+            func create(_ request: OneSignalContracts.API.Apps.Request.Create) async throws(OneSignal.Failure) -> OneSignal.App
             func get(appId: String) async throws(OneSignal.Failure) -> OneSignal.App
-            func replace(appId: String, _ request: OneSignal.API.Apps.Request.Replace) async throws(OneSignal.Failure) -> OneSignal.App
-            func customEvents(appId: String, _ request: OneSignal.API.Apps.Request.CustomEvents) async throws(OneSignal.Failure) -> JSON
+            func replace(appId: String, _ request: OneSignalContracts.API.Apps.Request.Replace) async throws(OneSignal.Failure) -> OneSignal.App
+            func customEvents(appId: String, _ request: OneSignalContracts.API.Apps.Request.CustomEvents) async throws(OneSignal.Failure) -> JSON
         }
     }
 }
 
-extension OneSignal.API.Apps: HTTP.Interface {}
+extension OneSignalContracts.API.Apps: HTTP.Interface {}
 
-extension OneSignal.API.Apps.List: HTTP.Operation {
+extension OneSignalContracts.API.Apps.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -42,16 +46,16 @@ extension OneSignal.API.Apps.List: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Create: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "apps"
-        HTTP.Body.json(OneSignal.API.Apps.Request.Create.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Request.Create.self)
     }
 }
 
-extension OneSignal.API.Apps.Get: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -60,47 +64,47 @@ extension OneSignal.API.Apps.Get: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Replace: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
         "apps"
         \.appId
-        HTTP.Body.json(OneSignal.API.Apps.Request.Replace.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Request.Replace.self)
     }
 }
 
-extension OneSignal.API.Apps.CustomEvents: HTTP.Operation {
+extension OneSignalContracts.API.Apps.CustomEvents: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "apps"
         \.appId
         "custom_events"
-        HTTP.Body.json(OneSignal.API.Apps.Request.CustomEvents.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Request.CustomEvents.self)
     }
 }
 
-extension OneSignal.API.Apps {
+extension OneSignalContracts.API.Apps {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Request {
+extension OneSignalContracts.API.Apps.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
         public var players: Int64?
         public var messageablePlayers: Int64?
-        public var updatedAt: String?
-        public var createdAt: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var androidGcmSenderId: String?
         public var gcmKey: String?
         public var chromeWebOrigin: String?
         public var chromeKey: String?
         public var chromeWebDefaultNotificationIcon: String?
         public var chromeWebSubDomain: String?
-        public var apnsEnv: OneSignal.API.Apps.Request.Create.ApnsEnv?
+        public var apnsEnv: OneSignalContracts.API.Apps.Request.Create.ApnsEnv?
         public var apnsP12: String?
         public var apnsP12Password: String?
         public var apnsCertificates: String?
@@ -133,15 +137,15 @@ extension OneSignal.API.Apps.Request {
             name: String? = nil,
             players: Int64? = nil,
             messageablePlayers: Int64? = nil,
-            updatedAt: String? = nil,
-            createdAt: String? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             androidGcmSenderId: String? = nil,
             gcmKey: String? = nil,
             chromeWebOrigin: String? = nil,
             chromeKey: String? = nil,
             chromeWebDefaultNotificationIcon: String? = nil,
             chromeWebSubDomain: String? = nil,
-            apnsEnv: OneSignal.API.Apps.Request.Create.ApnsEnv? = nil,
+            apnsEnv: OneSignalContracts.API.Apps.Request.Create.ApnsEnv? = nil,
             apnsP12: String? = nil,
             apnsP12Password: String? = nil,
             apnsCertificates: String? = nil,
@@ -202,22 +206,22 @@ extension OneSignal.API.Apps.Request {
     }
 }
 
-extension OneSignal.API.Apps.Request {
+extension OneSignalContracts.API.Apps.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var id: String?
         public var name: String?
         public var players: Int64?
         public var messageablePlayers: Int64?
-        public var updatedAt: String?
-        public var createdAt: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var androidGcmSenderId: String?
         public var gcmKey: String?
         public var chromeWebOrigin: String?
         public var chromeKey: String?
         public var chromeWebDefaultNotificationIcon: String?
         public var chromeWebSubDomain: String?
-        public var apnsEnv: OneSignal.API.Apps.Request.Replace.ApnsEnv?
+        public var apnsEnv: OneSignalContracts.API.Apps.Request.Replace.ApnsEnv?
         public var apnsP12: String?
         public var apnsP12Password: String?
         public var apnsCertificates: String?
@@ -250,15 +254,15 @@ extension OneSignal.API.Apps.Request {
             name: String? = nil,
             players: Int64? = nil,
             messageablePlayers: Int64? = nil,
-            updatedAt: String? = nil,
-            createdAt: String? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             androidGcmSenderId: String? = nil,
             gcmKey: String? = nil,
             chromeWebOrigin: String? = nil,
             chromeKey: String? = nil,
             chromeWebDefaultNotificationIcon: String? = nil,
             chromeWebSubDomain: String? = nil,
-            apnsEnv: OneSignal.API.Apps.Request.Replace.ApnsEnv? = nil,
+            apnsEnv: OneSignalContracts.API.Apps.Request.Replace.ApnsEnv? = nil,
             apnsP12: String? = nil,
             apnsP12Password: String? = nil,
             apnsCertificates: String? = nil,
@@ -319,7 +323,7 @@ extension OneSignal.API.Apps.Request {
     }
 }
 
-extension OneSignal.API.Apps.Request {
+extension OneSignalContracts.API.Apps.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CustomEvents: Hashable, Sendable, JSON.Coded {
         public var events: [OneSignal.CustomEvent]
@@ -330,48 +334,60 @@ extension OneSignal.API.Apps.Request {
     }
 }
 
-extension OneSignal.API.Apps.Request.Create {
-    public enum ApnsEnv: Hashable, Sendable, JSON.Coded, RawRepresentable {
-        case sandbox
-        case production
-        case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "sandbox": .sandbox
-                case "production": .production
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .sandbox: "sandbox"
-            case .production: "production"
-            case .other(let value): value
+extension OneSignalContracts.API.Apps.Request.Create.ApnsEnv {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "sandbox": .sandbox
+            case "production": .production
+            default: .other(rawValue)
             }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .sandbox: "sandbox"
+        case .production: "production"
+        case .other(let value): value
         }
     }
 }
 
-extension OneSignal.API.Apps.Request.Replace {
-    public enum ApnsEnv: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Apps.Request.Create {
+    public enum ApnsEnv: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case sandbox
         case production
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "sandbox": .sandbox
-                case "production": .production
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .sandbox: "sandbox"
-            case .production: "production"
-            case .other(let value): value
+    }
+}
+
+extension OneSignalContracts.API.Apps.Request.Replace.ApnsEnv {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "sandbox": .sandbox
+            case "production": .production
+            default: .other(rawValue)
             }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .sandbox: "sandbox"
+        case .production: "production"
+        case .other(let value): value
         }
+    }
+}
+
+extension OneSignalContracts.API.Apps.Request.Replace {
+    public enum ApnsEnv: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case sandbox
+        case production
+        case other(String)
     }
 }

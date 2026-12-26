@@ -5,23 +5,24 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct LiveActivities: LiveActivities.Interface, Sendable {
         public protocol Interface {
             func notifications(
                 appId: String,
                 activityId: String,
-                _ request: OneSignal.API.Apps.LiveActivities.Request.Notifications
+                _ request: OneSignalContracts.API.Apps.LiveActivities.Request.Notifications
             ) async throws(OneSignal.Failure) -> OneSignal.UpdateLiveActivitySuccessResponse
         }
     }
 }
 
-extension OneSignal.API.Apps.LiveActivities: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.LiveActivities: HTTP.Interface {}
 
-extension OneSignal.API.Apps.LiveActivities.Notifications: HTTP.Operation {
+extension OneSignalContracts.API.Apps.LiveActivities.Notifications: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -30,19 +31,19 @@ extension OneSignal.API.Apps.LiveActivities.Notifications: HTTP.Operation {
         "live_activities"
         \.activityId
         "notifications"
-        HTTP.Body.json(OneSignal.API.Apps.LiveActivities.Request.Notifications.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.LiveActivities.Request.Notifications.self)
     }
 }
 
-extension OneSignal.API.Apps.LiveActivities {
+extension OneSignalContracts.API.Apps.LiveActivities {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.LiveActivities.Request {
+extension OneSignalContracts.API.Apps.LiveActivities.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Notifications: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var event: OneSignal.API.Apps.LiveActivities.Request.Notifications.Event
+        public var event: OneSignalContracts.API.Apps.LiveActivities.Request.Notifications.Event
         public var eventUpdates: JSON
         public var contents: OneSignal.LanguageStringMap?
         public var headings: OneSignal.LanguageStringMap?
@@ -55,7 +56,7 @@ extension OneSignal.API.Apps.LiveActivities.Request {
 
         public init(
             name: String,
-            event: OneSignal.API.Apps.LiveActivities.Request.Notifications.Event,
+            event: OneSignalContracts.API.Apps.LiveActivities.Request.Notifications.Event,
             eventUpdates: JSON,
             contents: OneSignal.LanguageStringMap? = nil,
             headings: OneSignal.LanguageStringMap? = nil,
@@ -81,25 +82,31 @@ extension OneSignal.API.Apps.LiveActivities.Request {
     }
 }
 
-extension OneSignal.API.Apps.LiveActivities.Request.Notifications {
-    public enum Event: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Apps.LiveActivities.Request.Notifications.Event {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "update": .update
+            case "end": .end
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .update: "update"
+        case .end: "end"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OneSignalContracts.API.Apps.LiveActivities.Request.Notifications {
+    public enum Event: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case update
         case end
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "update": .update
-                case "end": .end
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .update: "update"
-            case .end: "end"
-            case .other(let value): value
-            }
-        }
     }
 }

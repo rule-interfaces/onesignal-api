@@ -1,42 +1,34 @@
-extension OneSignal.Path {
-    public struct Organization: Sendable {
-        let contract: OneSignal.API
-        let organizationId: String
-        public var auditLogs: OneSignal.Path.Organization.AuditLogs { .init(contract: contract, organizationId: organizationId) }
+public import OneSignal_Types
 
-        public struct AuditLogs: Sendable {
-            let contract: OneSignal.API
-            let organizationId: String
-            public func get(
-                startTime: String? = nil,
-                endTime: String? = nil,
-                cursor: String? = nil,
-                limit: Int64? = nil,
-                appIds: [String]? = nil,
-                actions: [String]? = nil,
-                actorIds: [String]? = nil,
-                actorEmails: [String]? = nil,
-                targetTypes: [String]? = nil,
-                targetIds: [String]? = nil,
-                ipAddresses: [String]? = nil
-            ) async throws(OneSignal.Failure) -> OneSignal.ListAuditLogsSuccessResponse {
-                try await self.contract.organizations.auditLogs.get(
-                    organizationId: self.organizationId,
-                    OneSignal.API.Organizations.AuditLogs.Request.GetQuery(
-                        startTime: startTime,
-                        endTime: endTime,
-                        cursor: cursor,
-                        limit: limit,
-                        appIds: appIds,
-                        actions: actions,
-                        actorIds: actorIds,
-                        actorEmails: actorEmails,
-                        targetTypes: targetTypes,
-                        targetIds: targetIds,
-                        ipAddresses: ipAddresses
-                    )
-                )
-            }
-        }
+extension OneSignal.Path {
+    public struct Notification: Sendable {
+        package let contract: OneSignalContracts.API
+        package let notificationId: String
+    }
+}
+
+extension OneSignal.Path {
+    public func notification(_ notificationId: String) -> OneSignal.Path.Notification { .init(contract: contract, notificationId: notificationId) }
+}
+
+extension OneSignal.Path.Notification {
+    public func get(appId: String) async throws(OneSignal.Failure) -> OneSignal.NotificationWithMeta {
+        try await self.contract.notifications.get(notificationId: self.notificationId, OneSignalContracts.API.Notifications.Request.GetQuery(appId: appId))
+    }
+
+    public func delete(appId: String) async throws(OneSignal.Failure) -> OneSignal.GenericSuccessBoolResponse {
+        try await self.contract.notifications.delete(notificationId: self.notificationId, OneSignalContracts.API.Notifications.Request.DeleteQuery(appId: appId))
+    }
+
+    public func history(
+        events: OneSignalContracts.API.Notifications.Request.History.Events? = nil,
+        email: String? = nil,
+        appId: String? = nil
+    ) async throws(OneSignal.Failure) -> OneSignal.NotificationHistorySuccessResponse {
+        try await self.contract.notifications.history(notificationId: self.notificationId, OneSignalContracts.API.Notifications.Request.History(events: events, email: email, appId: appId))
+    }
+
+    public func exportEvents(appId: String) async throws(OneSignal.Failure) -> OneSignal.ExportEventsSuccessResponse {
+        try await self.contract.notifications.exportEvents(notificationId: self.notificationId, OneSignalContracts.API.Notifications.Request.ExportEventsQuery(appId: appId))
     }
 }

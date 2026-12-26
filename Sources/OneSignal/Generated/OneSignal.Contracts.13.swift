@@ -1,32 +1,34 @@
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps.Users {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps.Users {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct By: By.Interface, Sendable {
         public protocol Interface {
-            var identity: OneSignal.API.Apps.Users.By.Identity { get }
+            var identity: OneSignalContracts.API.Apps.Users.By.Identity { get }
             func get(appId: String, aliasLabel: String, aliasId: String) async throws(OneSignal.Failure) -> OneSignal.User
-            func update(appId: String, aliasLabel: String, aliasId: String, _ request: OneSignal.API.Apps.Users.By.Request.Update) async throws(OneSignal.Failure) -> OneSignal.PropertiesBody
+            func update(appId: String, aliasLabel: String, aliasId: String, _ request: OneSignalContracts.API.Apps.Users.By.Request.Update) async throws(OneSignal.Failure) -> OneSignal.PropertiesBody
             func delete(appId: String, aliasLabel: String, aliasId: String) async throws(OneSignal.Failure)
             func subscriptions(
                 appId: String,
                 aliasLabel: String,
                 aliasId: String,
-                _ request: OneSignal.API.Apps.Users.By.Request.Subscriptions
-            ) async throws(OneSignal.Failure) -> OneSignal.SubscriptionBody
+                _ request: OneSignalContracts.API.Apps.Users.By.Request.Subscriptions
+            ) async throws(OneSignal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, OneSignal.SubscriptionBody>
         }
     }
 }
 
-extension OneSignal.API.Apps.Users.By: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.Users.By: HTTP.Interface {}
 
-extension OneSignal.API.Apps.Users.By.Get: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -38,7 +40,7 @@ extension OneSignal.API.Apps.Users.By.Get: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Update: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -47,11 +49,11 @@ extension OneSignal.API.Apps.Users.By.Update: HTTP.Operation {
         "users/by"
         \.aliasLabel
         \.aliasId
-        HTTP.Body.json(OneSignal.API.Apps.Users.By.Request.Update.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Users.By.Request.Update.self)
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Delete: HTTP.Acknowledged {
+extension OneSignalContracts.API.Apps.Users.By.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -63,7 +65,7 @@ extension OneSignal.API.Apps.Users.By.Delete: HTTP.Acknowledged {
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Subscriptions: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Subscriptions: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
@@ -73,15 +75,19 @@ extension OneSignal.API.Apps.Users.By.Subscriptions: HTTP.Operation {
         \.aliasLabel
         \.aliasId
         "subscriptions"
-        HTTP.Body.json(OneSignal.API.Apps.Users.By.Request.Subscriptions.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Users.By.Request.Subscriptions.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.JSON<OneSignal.SubscriptionBody.Codec>>, OneSignal.Failure.Refusal> {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.JSON(OneSignal.SubscriptionBody.coder)), or: OneSignal.Failure.refusal)
     }
 }
 
-extension OneSignal.API.Apps.Users.By {
+extension OneSignalContracts.API.Apps.Users.By {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Users.By.Request {
+extension OneSignalContracts.API.Apps.Users.By.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var properties: OneSignal.PropertiesObject?
@@ -96,7 +102,7 @@ extension OneSignal.API.Apps.Users.By.Request {
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Request {
+extension OneSignalContracts.API.Apps.Users.By.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Subscriptions: Hashable, Sendable, JSON.Coded {
         public var subscription: OneSignal.Subscription?

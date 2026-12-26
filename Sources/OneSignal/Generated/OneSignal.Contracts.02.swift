@@ -1,97 +1,102 @@
+public import Coder
 import Coder_Macros
 public import Form
+import Form_IETF_RFC_3339
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Notifications: Notifications.Interface, Sendable {
         public protocol Interface {
-            var countUnsaved: OneSignal.API.Notifications.CountUnsaved { get }
-            func list(_ query: OneSignal.API.Notifications.Request.ListQuery) async throws(OneSignal.Failure) -> OneSignal.NotificationSlice
-            func create(_ request: OneSignal.API.Notifications.Request.Create) async throws(OneSignal.Failure) -> OneSignal.CreateNotificationSuccessResponse
-            func get(notificationId: String, _ query: OneSignal.API.Notifications.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.NotificationWithMeta
-            func delete(notificationId: String, _ query: OneSignal.API.Notifications.Request.DeleteQuery) async throws(OneSignal.Failure) -> OneSignal.GenericSuccessBoolResponse
-            func history(notificationId: String, _ request: OneSignal.API.Notifications.Request.History) async throws(OneSignal.Failure) -> OneSignal.NotificationHistorySuccessResponse
-            func exportEvents(notificationId: String, _ query: OneSignal.API.Notifications.Request.ExportEventsQuery) async throws(OneSignal.Failure) -> OneSignal.ExportEventsSuccessResponse
+            var countUnsaved: OneSignalContracts.API.Notifications.CountUnsaved { get }
+            func list(_ query: OneSignalContracts.API.Notifications.Request.ListQuery) async throws(OneSignal.Failure) -> OneSignal.NotificationSlice
+            func create(_ request: OneSignalContracts.API.Notifications.Request.Create) async throws(OneSignal.Failure) -> OneSignal.CreateNotificationSuccessResponse
+            func get(notificationId: String, _ query: OneSignalContracts.API.Notifications.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.NotificationWithMeta
+            func delete(notificationId: String, _ query: OneSignalContracts.API.Notifications.Request.DeleteQuery) async throws(OneSignal.Failure) -> OneSignal.GenericSuccessBoolResponse
+            func history(notificationId: String, _ request: OneSignalContracts.API.Notifications.Request.History) async throws(OneSignal.Failure) -> OneSignal.NotificationHistorySuccessResponse
+            func exportEvents(notificationId: String, _ query: OneSignalContracts.API.Notifications.Request.ExportEventsQuery) async throws(OneSignal.Failure) -> OneSignal.ExportEventsSuccessResponse
         }
     }
 }
 
-extension OneSignal.API.Notifications: HTTP.Interface {}
+extension OneSignalContracts.API.Notifications: HTTP.Interface {}
 
-extension OneSignal.API.Notifications.List: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "notifications"
-        HTTP.Query.form(OneSignal.API.Notifications.Request.ListQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Notifications.Request.ListQuery.self)
     }
 }
 
-extension OneSignal.API.Notifications.Create: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "notifications"
-        HTTP.Body.json(OneSignal.API.Notifications.Request.Create.self)
+        HTTP.Body.json(OneSignalContracts.API.Notifications.Request.Create.self)
     }
 }
 
-extension OneSignal.API.Notifications.Get: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "notifications"
         \.notificationId
-        HTTP.Query.form(OneSignal.API.Notifications.Request.GetQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Notifications.Request.GetQuery.self)
     }
 }
 
-extension OneSignal.API.Notifications.Delete: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "notifications"
         \.notificationId
-        HTTP.Query.form(OneSignal.API.Notifications.Request.DeleteQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Notifications.Request.DeleteQuery.self)
     }
 }
 
-extension OneSignal.API.Notifications.History: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.History: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "notifications"
         \.notificationId
         "history"
-        HTTP.Body.json(OneSignal.API.Notifications.Request.History.self)
+        HTTP.Body.json(OneSignalContracts.API.Notifications.Request.History.self)
     }
 }
 
-extension OneSignal.API.Notifications.ExportEvents: HTTP.Operation {
+extension OneSignalContracts.API.Notifications.ExportEvents: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "notifications"
         \.notificationId
         "export_events"
-        HTTP.Query.form(OneSignal.API.Notifications.Request.ExportEventsQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Notifications.Request.ExportEventsQuery.self)
     }
 }
 
-extension OneSignal.API.Notifications {
+extension OneSignalContracts.API.Notifications {
     public enum Request {}
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var appId: String
@@ -110,7 +115,7 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var appId: String
@@ -127,11 +132,11 @@ extension OneSignal.API.Notifications.Request {
         public var includeChromeWebRegIds: [String]?
         public var includeAndroidRegIds: [String]?
         public var includeAliases: [String: [String]]?
-        public var targetChannel: OneSignal.API.Notifications.Request.Create.TargetChannel?
+        public var targetChannel: OneSignalContracts.API.Notifications.Request.Create.TargetChannel?
         public var id: String?
         public var value: Int64?
         public var name: String?
-        public var aggregation: OneSignal.API.Notifications.Request.Create.Aggregation?
+        public var aggregation: OneSignalContracts.API.Notifications.Request.Create.Aggregation?
         @Named("isIos")
         public var isIos: Bool?
         @Named("isAndroid")
@@ -154,9 +159,9 @@ extension OneSignal.API.Notifications.Request {
         public var isChrome: Bool?
         public var externalId: String?
         public var idempotencyKey: String?
-        public var contents: OneSignal.API.Notifications.Request.Create.Contents?
-        public var headings: OneSignal.API.Notifications.Request.Create.Headings?
-        public var subtitle: OneSignal.API.Notifications.Request.Create.Subtitle?
+        public var contents: OneSignalContracts.API.Notifications.Request.Create.Contents?
+        public var headings: OneSignalContracts.API.Notifications.Request.Create.Headings?
+        public var subtitle: OneSignalContracts.API.Notifications.Request.Create.Subtitle?
         public var data: JSON?
         public var huaweiMsgType: String?
         public var url: String?
@@ -243,9 +248,9 @@ extension OneSignal.API.Notifications.Request {
         public var huaweiBadgeClass: String?
         public var huaweiBadgeAddNum: Int64?
         public var huaweiBadgeSetNum: Int64?
-        public var huaweiCategory: OneSignal.API.Notifications.Request.Create.HuaweiCategory?
+        public var huaweiCategory: OneSignalContracts.API.Notifications.Request.Create.HuaweiCategory?
         public var huaweiBiTag: String?
-        public var sendAfter: String?
+        public var sendAfter: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
             appId: String,
@@ -262,11 +267,11 @@ extension OneSignal.API.Notifications.Request {
             includeChromeWebRegIds: [String]? = nil,
             includeAndroidRegIds: [String]? = nil,
             includeAliases: [String: [String]]? = nil,
-            targetChannel: OneSignal.API.Notifications.Request.Create.TargetChannel? = nil,
+            targetChannel: OneSignalContracts.API.Notifications.Request.Create.TargetChannel? = nil,
             id: String? = nil,
             value: Int64? = nil,
             name: String? = nil,
-            aggregation: OneSignal.API.Notifications.Request.Create.Aggregation? = nil,
+            aggregation: OneSignalContracts.API.Notifications.Request.Create.Aggregation? = nil,
             isIos: Bool? = nil,
             isAndroid: Bool? = nil,
             isHuawei: Bool? = nil,
@@ -279,9 +284,9 @@ extension OneSignal.API.Notifications.Request {
             isChrome: Bool? = nil,
             externalId: String? = nil,
             idempotencyKey: String? = nil,
-            contents: OneSignal.API.Notifications.Request.Create.Contents? = nil,
-            headings: OneSignal.API.Notifications.Request.Create.Headings? = nil,
-            subtitle: OneSignal.API.Notifications.Request.Create.Subtitle? = nil,
+            contents: OneSignalContracts.API.Notifications.Request.Create.Contents? = nil,
+            headings: OneSignalContracts.API.Notifications.Request.Create.Headings? = nil,
+            subtitle: OneSignalContracts.API.Notifications.Request.Create.Subtitle? = nil,
             data: JSON? = nil,
             huaweiMsgType: String? = nil,
             url: String? = nil,
@@ -366,9 +371,9 @@ extension OneSignal.API.Notifications.Request {
             huaweiBadgeClass: String? = nil,
             huaweiBadgeAddNum: Int64? = nil,
             huaweiBadgeSetNum: Int64? = nil,
-            huaweiCategory: OneSignal.API.Notifications.Request.Create.HuaweiCategory? = nil,
+            huaweiCategory: OneSignalContracts.API.Notifications.Request.Create.HuaweiCategory? = nil,
             huaweiBiTag: String? = nil,
-            sendAfter: String? = nil
+            sendAfter: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
             self.appId = appId
             self.includedSegments = includedSegments
@@ -495,7 +500,7 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var appId: String
@@ -506,7 +511,7 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var appId: String
@@ -517,14 +522,14 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct History: Hashable, Sendable, JSON.Coded {
-        public var events: OneSignal.API.Notifications.Request.History.Events?
+        public var events: OneSignalContracts.API.Notifications.Request.History.Events?
         public var email: String?
         public var appId: String?
 
-        public init(events: OneSignal.API.Notifications.Request.History.Events? = nil, email: String? = nil, appId: String? = nil) {
+        public init(events: OneSignalContracts.API.Notifications.Request.History.Events? = nil, email: String? = nil, appId: String? = nil) {
             self.events = events
             self.email = email
             self.appId = appId
@@ -532,7 +537,7 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request {
+extension OneSignalContracts.API.Notifications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ExportEventsQuery: Hashable, Sendable, Form.Coded {
         public var appId: String
@@ -543,56 +548,109 @@ extension OneSignal.API.Notifications.Request {
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
-    public enum TargetChannel: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Notifications.Request.Create.TargetChannel {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "push": .push
+            case "email": .email
+            case "sms": .sms
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .push: "push"
+        case .email: "email"
+        case .sms: "sms"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OneSignalContracts.API.Notifications.Request.Create.Aggregation {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "sum": .sum
+            case "count": .count
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .sum: "sum"
+        case .count: "count"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OneSignalContracts.API.Notifications.Request.Create.HuaweiCategory {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "IM": .im
+            case "VOIP": .voip
+            case "SUBSCRIPTION": .subscription
+            case "TRAVEL": .travel
+            case "HEALTH": .health
+            case "WORK": .work
+            case "ACCOUNT": .account
+            case "EXPRESS": .express
+            case "FINANCE": .finance
+            case "DEVICE_REMINDER": .deviceReminder
+            case "MAIL": .mail
+            case "MARKETING": .marketing
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .im: "IM"
+        case .voip: "VOIP"
+        case .subscription: "SUBSCRIPTION"
+        case .travel: "TRAVEL"
+        case .health: "HEALTH"
+        case .work: "WORK"
+        case .account: "ACCOUNT"
+        case .express: "EXPRESS"
+        case .finance: "FINANCE"
+        case .deviceReminder: "DEVICE_REMINDER"
+        case .mail: "MAIL"
+        case .marketing: "MARKETING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OneSignalContracts.API.Notifications.Request.Create {
+    public enum TargetChannel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case push
         case email
         case sms
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "push": .push
-                case "email": .email
-                case "sms": .sms
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .push: "push"
-            case .email: "email"
-            case .sms: "sms"
-            case .other(let value): value
-            }
-        }
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
-    public enum Aggregation: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Notifications.Request.Create {
+    public enum Aggregation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case sum
         case count
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "sum": .sum
-                case "count": .count
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .sum: "sum"
-            case .count: "count"
-            case .other(let value): value
-            }
-        }
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
+extension OneSignalContracts.API.Notifications.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Contents: Hashable, Sendable, JSON.Coded {
         public var en: String?
@@ -733,7 +791,7 @@ extension OneSignal.API.Notifications.Request.Create {
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
+extension OneSignalContracts.API.Notifications.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Headings: Hashable, Sendable, JSON.Coded {
         public var en: String?
@@ -874,7 +932,7 @@ extension OneSignal.API.Notifications.Request.Create {
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
+extension OneSignalContracts.API.Notifications.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Subtitle: Hashable, Sendable, JSON.Coded {
         public var en: String?
@@ -1015,78 +1073,49 @@ extension OneSignal.API.Notifications.Request.Create {
     }
 }
 
-extension OneSignal.API.Notifications.Request.Create {
-    public enum HuaweiCategory: Hashable, Sendable, JSON.Coded, RawRepresentable {
-        case iM
-        case vOIP
-        case sUBSCRIPTION
-        case tRAVEL
-        case hEALTH
-        case wORK
-        case aCCOUNT
-        case eXPRESS
-        case fINANCE
-        case dEVICEREMINDER
-        case mAIL
-        case mARKETING
+extension OneSignalContracts.API.Notifications.Request.Create {
+    public enum HuaweiCategory: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case im
+        case voip
+        case subscription
+        case travel
+        case health
+        case work
+        case account
+        case express
+        case finance
+        case deviceReminder
+        case mail
+        case marketing
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "IM": .iM
-                case "VOIP": .vOIP
-                case "SUBSCRIPTION": .sUBSCRIPTION
-                case "TRAVEL": .tRAVEL
-                case "HEALTH": .hEALTH
-                case "WORK": .wORK
-                case "ACCOUNT": .aCCOUNT
-                case "EXPRESS": .eXPRESS
-                case "FINANCE": .fINANCE
-                case "DEVICE_REMINDER": .dEVICEREMINDER
-                case "MAIL": .mAIL
-                case "MARKETING": .mARKETING
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .iM: "IM"
-            case .vOIP: "VOIP"
-            case .sUBSCRIPTION: "SUBSCRIPTION"
-            case .tRAVEL: "TRAVEL"
-            case .hEALTH: "HEALTH"
-            case .wORK: "WORK"
-            case .aCCOUNT: "ACCOUNT"
-            case .eXPRESS: "EXPRESS"
-            case .fINANCE: "FINANCE"
-            case .dEVICEREMINDER: "DEVICE_REMINDER"
-            case .mAIL: "MAIL"
-            case .mARKETING: "MARKETING"
-            case .other(let value): value
+    }
+}
+
+extension OneSignalContracts.API.Notifications.Request.History.Events {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "sent": .sent
+            case "clicked": .clicked
+            default: .other(rawValue)
             }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .sent: "sent"
+        case .clicked: "clicked"
+        case .other(let value): value
         }
     }
 }
 
-extension OneSignal.API.Notifications.Request.History {
-    public enum Events: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Notifications.Request.History {
+    public enum Events: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case sent
         case clicked
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "sent": .sent
-                case "clicked": .clicked
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .sent: "sent"
-            case .clicked: "clicked"
-            case .other(let value): value
-            }
-        }
     }
 }

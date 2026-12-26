@@ -9,45 +9,46 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Segments: Segments.Interface, Sendable {
         public protocol Interface {
-            func list(appId: String, _ query: OneSignal.API.Apps.Segments.Request.ListQuery) async throws(OneSignal.Failure) -> OneSignal.GetSegmentsSuccessResponse
-            func create(appId: String, _ request: OneSignal.API.Apps.Segments.Request.Create) async throws(OneSignal.Failure) -> OneSignal.CreateSegmentSuccessResponse
-            func get(appId: String, segmentId: String, _ query: OneSignal.API.Apps.Segments.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.GetSegmentSuccessResponse
-            func update(appId: String, segmentId: String, _ request: OneSignal.API.Apps.Segments.Request.Update) async throws(OneSignal.Failure) -> OneSignal.UpdateSegmentSuccessResponse
+            func list(appId: String, _ query: OneSignalContracts.API.Apps.Segments.Request.ListQuery) async throws(OneSignal.Failure) -> OneSignal.GetSegmentsSuccessResponse
+            func create(appId: String, _ request: OneSignalContracts.API.Apps.Segments.Request.Create) async throws(OneSignal.Failure) -> OneSignal.CreateSegmentSuccessResponse
+            func get(appId: String, segmentId: String, _ query: OneSignalContracts.API.Apps.Segments.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.GetSegmentSuccessResponse
+            func update(appId: String, segmentId: String, _ request: OneSignalContracts.API.Apps.Segments.Request.Update) async throws(OneSignal.Failure) -> OneSignal.UpdateSegmentSuccessResponse
             func delete(appId: String, segmentId: String) async throws(OneSignal.Failure) -> OneSignal.GenericSuccessBoolResponse
         }
     }
 }
 
-extension OneSignal.API.Apps.Segments: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.Segments: HTTP.Interface {}
 
-extension OneSignal.API.Apps.Segments.List: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Segments.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "apps"
         \.appId
         "segments"
-        HTTP.Query.form(OneSignal.API.Apps.Segments.Request.ListQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Apps.Segments.Request.ListQuery.self)
     }
 }
 
-extension OneSignal.API.Apps.Segments.Create: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Segments.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "apps"
         \.appId
         "segments"
-        HTTP.Body.json(OneSignal.API.Apps.Segments.Request.Create.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Segments.Request.Create.self)
     }
 }
 
-extension OneSignal.API.Apps.Segments.Get: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Segments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -55,11 +56,11 @@ extension OneSignal.API.Apps.Segments.Get: HTTP.Operation {
         \.appId
         "segments"
         \.segmentId
-        HTTP.Query.form(OneSignal.API.Apps.Segments.Request.GetQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Apps.Segments.Request.GetQuery.self)
     }
 }
 
-extension OneSignal.API.Apps.Segments.Update: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Segments.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -67,11 +68,11 @@ extension OneSignal.API.Apps.Segments.Update: HTTP.Operation {
         \.appId
         "segments"
         \.segmentId
-        HTTP.Body.json(OneSignal.API.Apps.Segments.Request.Update.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Segments.Request.Update.self)
     }
 }
 
-extension OneSignal.API.Apps.Segments.Delete: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Segments.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -82,11 +83,11 @@ extension OneSignal.API.Apps.Segments.Delete: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Segments {
+extension OneSignalContracts.API.Apps.Segments {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Segments.Request {
+extension OneSignalContracts.API.Apps.Segments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var offset: Int64?
@@ -99,7 +100,7 @@ extension OneSignal.API.Apps.Segments.Request {
     }
 }
 
-extension OneSignal.API.Apps.Segments.Request {
+extension OneSignalContracts.API.Apps.Segments.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var name: String
@@ -114,7 +115,7 @@ extension OneSignal.API.Apps.Segments.Request {
     }
 }
 
-extension OneSignal.API.Apps.Segments.Request {
+extension OneSignalContracts.API.Apps.Segments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         @Named("include-segment-detail")
@@ -126,7 +127,7 @@ extension OneSignal.API.Apps.Segments.Request {
     }
 }
 
-extension OneSignal.API.Apps.Segments.Request {
+extension OneSignalContracts.API.Apps.Segments.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var name: String

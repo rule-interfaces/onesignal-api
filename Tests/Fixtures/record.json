@@ -68,8 +68,322 @@
     "PUT /apps/{app_id}/in_app_messages/{in_app_message_id}": "app(_:).inAppMessage(_:).replace",
     "PUT /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled": "app(_:).inAppMessage(_:).setEnabled.replace"
   },
+  "cases": {
+    "OneSignal.API.Apps.Activities.Activity.Request.Update.Event": {
+      "start": "start"
+    },
+    "OneSignal.API.Apps.Auth.Tokens.Request.Create.IpAllowlistMode": {
+      "disabled": "disabled",
+      "explicit": "explicit"
+    },
+    "OneSignal.API.Apps.Auth.Tokens.Request.Update.IpAllowlistMode": {
+      "disabled": "disabled",
+      "explicit": "explicit"
+    },
+    "OneSignal.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Request.GetQuery.Granularity": {
+      "daily": "daily",
+      "hourly": "hourly",
+      "monthly": "monthly"
+    },
+    "OneSignal.API.Apps.InAppMessages.Stats.Request.GetQuery.ClickType": {
+      "all": "all",
+      "first": "first"
+    },
+    "OneSignal.API.Apps.InAppMessages.Stats.Request.GetQuery.GroupBy": {
+      "element_name": "elementName",
+      "page_name": "pageName"
+    },
+    "OneSignal.API.Apps.Journeys.Nodes.Request.Update.RelativeTo": {
+      "last_active_time": "lastActiveTime",
+      "schedule_in_timezone": "scheduleInTimezone"
+    },
+    "OneSignal.API.Apps.Journeys.Request.Update.State": {
+      "active": "active",
+      "archived": "archived",
+      "draft": "draft",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.API.Apps.LiveActivities.Request.Notifications.Event": {
+      "end": "end",
+      "update": "update"
+    },
+    "OneSignal.API.Apps.Request.Create.ApnsEnv": {
+      "production": "production",
+      "sandbox": "sandbox"
+    },
+    "OneSignal.API.Apps.Request.Replace.ApnsEnv": {
+      "production": "production",
+      "sandbox": "sandbox"
+    },
+    "OneSignal.API.Journeys.Schema.Request.GetQuery.Operation": {
+      "create": "create",
+      "duplicate": "duplicate",
+      "update": "update",
+      "update_node": "updateNode"
+    },
+    "OneSignal.API.Notifications.CountUnsaved.Request.Create.TargetChannel": {
+      "email": "email",
+      "push": "push",
+      "sms": "sms"
+    },
+    "OneSignal.API.Notifications.Request.Create.Aggregation": {
+      "count": "count",
+      "sum": "sum"
+    },
+    "OneSignal.API.Notifications.Request.Create.HuaweiCategory": {
+      "ACCOUNT": "account",
+      "DEVICE_REMINDER": "deviceReminder",
+      "EXPRESS": "express",
+      "FINANCE": "finance",
+      "HEALTH": "health",
+      "IM": "im",
+      "MAIL": "mail",
+      "MARKETING": "marketing",
+      "SUBSCRIPTION": "subscription",
+      "TRAVEL": "travel",
+      "VOIP": "voip",
+      "WORK": "work"
+    },
+    "OneSignal.API.Notifications.Request.Create.TargetChannel": {
+      "email": "email",
+      "push": "push",
+      "sms": "sms"
+    },
+    "OneSignal.API.Notifications.Request.History.Events": {
+      "clicked": "clicked",
+      "sent": "sent"
+    },
+    "OneSignal.API.Templates.Request.GetQuery.Channel": {
+      "email": "email",
+      "push": "push",
+      "sms": "sms"
+    },
+    "OneSignal.ApiKeyToken.IpAllowlistMode": {
+      "disabled": "disabled",
+      "explicit": "explicit"
+    },
+    "OneSignal.App.ApnsEnv": {
+      "production": "production",
+      "sandbox": "sandbox"
+    },
+    "OneSignal.EmailWarmUp.Status": {
+      "active": "active",
+      "canceled": "canceled",
+      "draft": "draft",
+      "finished": "finished",
+      "initializing": "initializing"
+    },
+    "OneSignal.EmailWarmUp.Strategy": {
+      "custom": "custom",
+      "recommended": "recommended"
+    },
+    "OneSignal.EmailWarmUpRequest.Strategy": {
+      "custom": "custom",
+      "recommended": "recommended"
+    },
+    "OneSignal.FilterExpression": {
+      "Filter": "filter",
+      "Operator": "operator"
+    },
+    "OneSignal.InAppMessageDetail.CreatedSource": {
+      "api": "api",
+      "dashboard": "dashboard"
+    },
+    "OneSignal.InAppMessageDetail.Status": {
+      "active": "active",
+      "complete": "complete",
+      "disabled": "disabled",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.InAppMessageListItem.CreatedSource": {
+      "api": "api",
+      "dashboard": "dashboard"
+    },
+    "OneSignal.InAppMessageListItem.Status": {
+      "active": "active",
+      "complete": "complete",
+      "disabled": "disabled",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.InAppMessageStatusPayload.Status": {
+      "active": "active",
+      "complete": "complete",
+      "disabled": "disabled",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.InAppMessageTriggerCondition.Kind": {
+      "custom": "custom",
+      "min_time_since": "minTimeSince",
+      "session_time": "sessionTime"
+    },
+    "OneSignal.InAppMessageTriggerCondition.Operator": {
+      "equal": "equal",
+      "exists": "exists",
+      "greater": "greater",
+      "greater_or_equal": "greaterOrEqual",
+      "less": "less",
+      "less_or_equal": "lessOrEqual",
+      "not_equal": "notEqual",
+      "not_exists": "notExists"
+    },
+    "OneSignal.Journey.State": {
+      "active": "active",
+      "archived": "archived",
+      "draft": "draft",
+      "processing": "processing",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.JourneyAudience.Kind": {
+      "event_trigger": "eventTrigger",
+      "segment": "segment"
+    },
+    "OneSignal.JourneyCondition.Action": {
+      "clicked": "clicked",
+      "failed": "failed",
+      "hard_bounced": "hardBounced",
+      "not_clicked": "notClicked",
+      "not_opened": "notOpened",
+      "not_received": "notReceived",
+      "opened": "opened",
+      "received": "received",
+      "replied": "replied",
+      "reported_as_spam": "reportedAsSpam",
+      "sent": "sent",
+      "suppressed": "suppressed",
+      "unsubscribed": "unsubscribed"
+    },
+    "OneSignal.JourneyCondition.Kind": {
+      "event_trigger": "eventTrigger",
+      "on_notification_action": "onNotificationAction",
+      "segment_membership": "segmentMembership"
+    },
+    "OneSignal.JourneyEventAttribute.Operator": {
+      "after": "after",
+      "before": "before",
+      "equal": "equal",
+      "exists": "exists",
+      "greater": "greater",
+      "greater_or_equal": "greaterOrEqual",
+      "is": "is",
+      "is_not": "isNot",
+      "less": "less",
+      "less_or_equal": "lessOrEqual",
+      "not_equal": "notEqual",
+      "not_exists": "notExists"
+    },
+    "OneSignal.JourneyListAudience.Kind": {
+      "event_trigger": "eventTrigger",
+      "segment": "segment"
+    },
+    "OneSignal.JourneyListItem.State": {
+      "active": "active",
+      "archived": "archived",
+      "draft": "draft",
+      "processing": "processing",
+      "scheduled": "scheduled"
+    },
+    "OneSignal.JourneyNode.Kind": {
+      "send_email": "sendEmail",
+      "send_iam": "sendIam",
+      "send_push": "sendPush",
+      "send_sms": "sendSms",
+      "send_webhook": "sendWebhook",
+      "split_range": "splitRange",
+      "tag": "tag",
+      "time_window": "timeWindow",
+      "wait": "wait",
+      "wait_until": "waitUntil",
+      "yes_no": "yesNo"
+    },
+    "OneSignal.JourneyNode.RelativeTo": {
+      "last_active_time": "lastActiveTime",
+      "schedule_in_timezone": "scheduleInTimezone"
+    },
+    "OneSignal.JourneyNodeStats.Kind": {
+      "send_email": "sendEmail",
+      "send_iam": "sendIam",
+      "send_push": "sendPush",
+      "send_sms": "sendSms",
+      "send_webhook": "sendWebhook",
+      "split_range": "splitRange",
+      "tag": "tag",
+      "time_window": "timeWindow",
+      "wait": "wait",
+      "wait_until": "waitUntil",
+      "yes_no": "yesNo"
+    },
+    "OneSignal.JourneySchemaResponse.Document": {
+      "body": "body",
+      "merged_node": "mergedNode",
+      "overrides": "overrides",
+      "patch": "patch"
+    },
+    "OneSignal.JourneySchemaResponse.Operation": {
+      "create": "create",
+      "duplicate": "duplicate",
+      "update": "update",
+      "update_node": "updateNode"
+    },
+    "OneSignal.NotificationWithMeta.Aggregation": {
+      "count": "count",
+      "sum": "sum"
+    },
+    "OneSignal.NotificationWithMeta.HuaweiCategory": {
+      "ACCOUNT": "account",
+      "DEVICE_REMINDER": "deviceReminder",
+      "EXPRESS": "express",
+      "FINANCE": "finance",
+      "HEALTH": "health",
+      "IM": "im",
+      "MAIL": "mail",
+      "MARKETING": "marketing",
+      "SUBSCRIPTION": "subscription",
+      "TRAVEL": "travel",
+      "VOIP": "voip",
+      "WORK": "work"
+    },
+    "OneSignal.NotificationWithMeta.TargetChannel": {
+      "email": "email",
+      "push": "push",
+      "sms": "sms"
+    },
+    "OneSignal.Operator.OperatorValue": {
+      "AND": "and",
+      "OR": "or"
+    },
+    "OneSignal.OutcomeData.Aggregation": {
+      "count": "count",
+      "sum": "sum"
+    },
+    "OneSignal.SegmentDetails.Source": {
+      "custom": "custom",
+      "default": "default",
+      "quickstart": "quickstart"
+    },
+    "OneSignal.Subscription.TypeValue": {
+      "AndroidPush": "androidPush",
+      "ChromeExtensionPush": "chromeExtensionPush",
+      "ChromePush": "chromePush",
+      "Email": "email",
+      "FireOSPush": "fireOsPush",
+      "FirefoxPush": "firefoxPush",
+      "HuaweiPush": "huaweiPush",
+      "SMS": "sms",
+      "SafariLegacyPush": "safariLegacyPush",
+      "SafariPush": "safariPush",
+      "WindowsPush": "windowsPush",
+      "iOSPush": "iOsPush",
+      "macOSPush": "macOsPush"
+    },
+    "OneSignal.TemplateResource.Channel": {
+      "email": "email",
+      "push": "push",
+      "sms": "sms"
+    }
+  },
   "nested": [
     "OneSignal.API.Apps.Activities.Activity.Request.Update",
+    "OneSignal.API.Apps.Activities.Activity.Request.Update.Event",
     "OneSignal.API.Apps.Auth.Tokens.Request.Create",
     "OneSignal.API.Apps.Auth.Tokens.Request.Create.IpAllowlistMode",
     "OneSignal.API.Apps.Auth.Tokens.Request.Update",
@@ -78,7 +392,7 @@
     "OneSignal.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Request.GetQuery",
     "OneSignal.API.Apps.EmailAnalytics.ProviderMetricsTimeseries.Request.GetQuery.Granularity",
     "OneSignal.API.Apps.InAppMessages.Request.Create",
-    "OneSignal.API.Apps.InAppMessages.Request.GetAppIdQueryQuery",
+    "OneSignal.API.Apps.InAppMessages.Request.GetAppIdQuery",
     "OneSignal.API.Apps.InAppMessages.Request.Replace",
     "OneSignal.API.Apps.InAppMessages.SetEnabled.Request.Replace",
     "OneSignal.API.Apps.InAppMessages.Stats.Request.GetQuery",
@@ -88,7 +402,7 @@
     "OneSignal.API.Apps.Journeys.Nodes.Request.Update.RelativeTo",
     "OneSignal.API.Apps.Journeys.Request.Create",
     "OneSignal.API.Apps.Journeys.Request.Duplicate",
-    "OneSignal.API.Apps.Journeys.Request.GetAppIdQueryQuery",
+    "OneSignal.API.Apps.Journeys.Request.GetAppIdQuery",
     "OneSignal.API.Apps.Journeys.Request.Update",
     "OneSignal.API.Apps.Journeys.Request.Update.State",
     "OneSignal.API.Apps.LiveActivities.Request.Notifications",
@@ -136,8 +450,8 @@
     "OneSignal.API.Templates.Request.CopyToAppQuery",
     "OneSignal.API.Templates.Request.Create",
     "OneSignal.API.Templates.Request.DeleteQuery",
-    "OneSignal.API.Templates.Request.GetQueryQuery",
-    "OneSignal.API.Templates.Request.GetQueryQuery.Channel",
+    "OneSignal.API.Templates.Request.GetQuery",
+    "OneSignal.API.Templates.Request.GetQuery.Channel",
     "OneSignal.API.Templates.Request.GetTemplateIdQuery",
     "OneSignal.API.Templates.Request.Update",
     "OneSignal.API.Templates.Request.UpdateQuery",

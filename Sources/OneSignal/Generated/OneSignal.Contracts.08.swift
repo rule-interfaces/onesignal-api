@@ -2,15 +2,15 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension OneSignal.API.Apps {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct EmailAnalytics: EmailAnalytics.Interface, Sendable {
         public protocol Interface {
-            var deliveryMetrics: OneSignal.API.Apps.EmailAnalytics.DeliveryMetrics { get }
-            var providerMetrics: OneSignal.API.Apps.EmailAnalytics.ProviderMetrics { get }
-            var providerMetricsTimeseries: OneSignal.API.Apps.EmailAnalytics.ProviderMetricsTimeseries { get }
+            var deliveryMetrics: OneSignalContracts.API.Apps.EmailAnalytics.DeliveryMetrics { get }
+            var providerMetrics: OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetrics { get }
+            var providerMetricsTimeseries: OneSignalContracts.API.Apps.EmailAnalytics.ProviderMetricsTimeseries { get }
         }
     }
 }
 
-extension OneSignal.API.Apps.EmailAnalytics: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.EmailAnalytics: HTTP.Interface {}

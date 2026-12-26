@@ -5,19 +5,20 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps.Subscriptions {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps.Subscriptions {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Owner: Owner.Interface, Sendable {
         public protocol Interface {
-            func update(appId: String, subscriptionId: String, _ request: OneSignal.API.Apps.Subscriptions.Owner.Request.Update) async throws(OneSignal.Failure) -> OneSignal.UserIdentityBody
+            func update(appId: String, subscriptionId: String, _ request: OneSignalContracts.API.Apps.Subscriptions.Owner.Request.Update) async throws(OneSignal.Failure) -> OneSignal.UserIdentityBody
         }
     }
 }
 
-extension OneSignal.API.Apps.Subscriptions.Owner: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.Subscriptions.Owner: HTTP.Interface {}
 
-extension OneSignal.API.Apps.Subscriptions.Owner.Update: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Subscriptions.Owner.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -26,15 +27,15 @@ extension OneSignal.API.Apps.Subscriptions.Owner.Update: HTTP.Operation {
         "subscriptions"
         \.subscriptionId
         "owner"
-        HTTP.Body.json(OneSignal.API.Apps.Subscriptions.Owner.Request.Update.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Subscriptions.Owner.Request.Update.self)
     }
 }
 
-extension OneSignal.API.Apps.Subscriptions.Owner {
+extension OneSignalContracts.API.Apps.Subscriptions.Owner {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Subscriptions.Owner.Request {
+extension OneSignalContracts.API.Apps.Subscriptions.Owner.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var identity: [String: String]?

@@ -1,6 +1,5 @@
 {
   "namespace": "OneSignal",
-  "oneModule": true,
   "corrections": {
     "paths": {
       "/players/csv_export?app_id={app_id}": null,

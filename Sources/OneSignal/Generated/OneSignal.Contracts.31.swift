@@ -7,44 +7,49 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
+public import OneSignal_Types
 
-extension OneSignal.API.Journeys {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Journeys {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Schema: Schema.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: OneSignal.API.Journeys.Schema.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.JourneySchemaResponse
+            func get(_ query: OneSignalContracts.API.Journeys.Schema.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.JourneySchemaResponse
         }
     }
 }
 
-extension OneSignal.API.Journeys.Schema: HTTP.Interface {}
+extension OneSignalContracts.API.Journeys.Schema: HTTP.Interface {}
 
-extension OneSignal.API.Journeys.Schema.Get: HTTP.Operation {
+extension OneSignalContracts.API.Journeys.Schema.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "journeys/schema"
-        HTTP.Query.form(OneSignal.API.Journeys.Schema.Request.GetQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Journeys.Schema.Request.GetQuery.self)
     }
 }
 
-extension OneSignal.API.Journeys.Schema {
+extension OneSignalContracts.API.Journeys.Schema {
     public enum Request {}
 }
 
-extension OneSignal.API.Journeys.Schema.Request {
+extension OneSignalContracts.API.Journeys.Schema.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var operation: OneSignal.API.Journeys.Schema.Request.GetQuery.Operation
+        public var operation: OneSignalContracts.API.Journeys.Schema.Request.GetQuery.Operation
 
-        public init(operation: OneSignal.API.Journeys.Schema.Request.GetQuery.Operation) {
+        public init(operation: OneSignalContracts.API.Journeys.Schema.Request.GetQuery.Operation) {
             self.operation = operation
         }
     }
 }
 
-extension OneSignal.API.Journeys.Schema.Request.GetQuery {
-    public enum Operation: String, Hashable, Sendable, Form.Coded {
+extension OneSignalContracts.API.Journeys.Schema.Request.GetQuery.Operation {
+    public var description: String { rawValue }
+}
+
+extension OneSignalContracts.API.Journeys.Schema.Request.GetQuery {
+    public enum Operation: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case create
         case duplicate
         case update

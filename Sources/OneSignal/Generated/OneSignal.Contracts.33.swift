@@ -7,34 +7,35 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
+public import OneSignal_Types
 
-extension OneSignal.API.Organizations {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Organizations {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct AuditLogs: AuditLogs.Interface, Sendable {
         public protocol Interface {
-            func get(organizationId: String, _ query: OneSignal.API.Organizations.AuditLogs.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.ListAuditLogsSuccessResponse
+            func get(organizationId: String, _ query: OneSignalContracts.API.Organizations.AuditLogs.Request.GetQuery) async throws(OneSignal.Failure) -> OneSignal.ListAuditLogsSuccessResponse
         }
     }
 }
 
-extension OneSignal.API.Organizations.AuditLogs: HTTP.Interface {}
+extension OneSignalContracts.API.Organizations.AuditLogs: HTTP.Interface {}
 
-extension OneSignal.API.Organizations.AuditLogs.Get: HTTP.Operation {
+extension OneSignalContracts.API.Organizations.AuditLogs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "organizations"
         \.organizationId
         "audit_logs"
-        HTTP.Query.form(OneSignal.API.Organizations.AuditLogs.Request.GetQuery.self)
+        HTTP.Query.form(OneSignalContracts.API.Organizations.AuditLogs.Request.GetQuery.self)
     }
 }
 
-extension OneSignal.API.Organizations.AuditLogs {
+extension OneSignalContracts.API.Organizations.AuditLogs {
     public enum Request {}
 }
 
-extension OneSignal.API.Organizations.AuditLogs.Request {
+extension OneSignalContracts.API.Organizations.AuditLogs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var startTime: String?

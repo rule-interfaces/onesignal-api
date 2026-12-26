@@ -5,19 +5,20 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps.Journeys {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps.Journeys {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Nodes: Nodes.Interface, Sendable {
         public protocol Interface {
-            func update(appId: String, journeyId: String, nodeId: String, _ request: OneSignal.API.Apps.Journeys.Nodes.Request.Update) async throws(OneSignal.Failure) -> OneSignal.Journey
+            func update(appId: String, journeyId: String, nodeId: String, _ request: OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update) async throws(OneSignal.Failure) -> OneSignal.Journey
         }
     }
 }
 
-extension OneSignal.API.Apps.Journeys.Nodes: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.Journeys.Nodes: HTTP.Interface {}
 
-extension OneSignal.API.Apps.Journeys.Nodes.Update: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Journeys.Nodes.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -27,21 +28,21 @@ extension OneSignal.API.Apps.Journeys.Nodes.Update: HTTP.Operation {
         \.journeyId
         "nodes"
         \.nodeId
-        HTTP.Body.json(OneSignal.API.Apps.Journeys.Nodes.Request.Update.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update.self)
     }
 }
 
-extension OneSignal.API.Apps.Journeys.Nodes {
+extension OneSignalContracts.API.Apps.Journeys.Nodes {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Journeys.Nodes.Request {
+extension OneSignalContracts.API.Apps.Journeys.Nodes.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var clientNodeId: String?
         public var annotation: String?
         public var durationSeconds: Int64?
-        public var relativeTo: OneSignal.API.Apps.Journeys.Nodes.Request.Update.RelativeTo?
+        public var relativeTo: OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update.RelativeTo?
         public var windows: [OneSignal.JourneyTimeWindow]?
         public var timeZone: String?
         public var useUserTimeZone: Bool?
@@ -59,7 +60,7 @@ extension OneSignal.API.Apps.Journeys.Nodes.Request {
             clientNodeId: String? = nil,
             annotation: String? = nil,
             durationSeconds: Int64? = nil,
-            relativeTo: OneSignal.API.Apps.Journeys.Nodes.Request.Update.RelativeTo? = nil,
+            relativeTo: OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update.RelativeTo? = nil,
             windows: [OneSignal.JourneyTimeWindow]? = nil,
             timeZone: String? = nil,
             useUserTimeZone: Bool? = nil,
@@ -93,25 +94,31 @@ extension OneSignal.API.Apps.Journeys.Nodes.Request {
     }
 }
 
-extension OneSignal.API.Apps.Journeys.Nodes.Request.Update {
-    public enum RelativeTo: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update.RelativeTo {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "schedule_in_timezone": .scheduleInTimezone
+            case "last_active_time": .lastActiveTime
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .scheduleInTimezone: "schedule_in_timezone"
+        case .lastActiveTime: "last_active_time"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OneSignalContracts.API.Apps.Journeys.Nodes.Request.Update {
+    public enum RelativeTo: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case scheduleInTimezone
         case lastActiveTime
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "schedule_in_timezone": .scheduleInTimezone
-                case "last_active_time": .lastActiveTime
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .scheduleInTimezone: "schedule_in_timezone"
-            case .lastActiveTime: "last_active_time"
-            case .other(let value): value
-            }
-        }
     }
 }

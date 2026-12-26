@@ -5,9 +5,10 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Apps.Users.By {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Apps.Users.By {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Identity: Identity.Interface, Sendable {
         public protocol Interface {
             func get(appId: String, aliasLabel: String, aliasId: String) async throws(OneSignal.Failure) -> OneSignal.UserIdentityBody
@@ -15,16 +16,16 @@ extension OneSignal.API.Apps.Users.By {
                 appId: String,
                 aliasLabel: String,
                 aliasId: String,
-                _ request: OneSignal.API.Apps.Users.By.Identity.Request.Update
+                _ request: OneSignalContracts.API.Apps.Users.By.Identity.Request.Update
             ) async throws(OneSignal.Failure) -> OneSignal.UserIdentityBody
             func delete(appId: String, aliasLabel: String, aliasId: String, aliasLabelToDelete: String) async throws(OneSignal.Failure) -> OneSignal.UserIdentityBody
         }
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Identity: HTTP.Interface {}
+extension OneSignalContracts.API.Apps.Users.By.Identity: HTTP.Interface {}
 
-extension OneSignal.API.Apps.Users.By.Identity.Get: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Identity.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
@@ -37,7 +38,7 @@ extension OneSignal.API.Apps.Users.By.Identity.Get: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Identity.Update: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Identity.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
@@ -47,11 +48,11 @@ extension OneSignal.API.Apps.Users.By.Identity.Update: HTTP.Operation {
         \.aliasLabel
         \.aliasId
         "identity"
-        HTTP.Body.json(OneSignal.API.Apps.Users.By.Identity.Request.Update.self)
+        HTTP.Body.json(OneSignalContracts.API.Apps.Users.By.Identity.Request.Update.self)
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Identity.Delete: HTTP.Operation {
+extension OneSignalContracts.API.Apps.Users.By.Identity.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
@@ -65,11 +66,11 @@ extension OneSignal.API.Apps.Users.By.Identity.Delete: HTTP.Operation {
     }
 }
 
-extension OneSignal.API.Apps.Users.By.Identity {
+extension OneSignalContracts.API.Apps.Users.By.Identity {
     public enum Request {}
 }
 
-extension OneSignal.API.Apps.Users.By.Identity.Request {
+extension OneSignalContracts.API.Apps.Users.By.Identity.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var identity: [String: String]?

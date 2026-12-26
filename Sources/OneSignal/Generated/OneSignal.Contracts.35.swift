@@ -8,36 +8,37 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
+public import OneSignal_Types
 
-extension OneSignal.API.Players {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API.Players {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct CsvExport: CsvExport.Interface, Sendable {
         public protocol Interface {
             func create(
-                _ query: OneSignal.API.Players.CsvExport.Request.CreateQuery,
-                _ request: OneSignal.API.Players.CsvExport.Request.Create
+                _ query: OneSignalContracts.API.Players.CsvExport.Request.CreateQuery,
+                _ request: OneSignalContracts.API.Players.CsvExport.Request.Create
             ) async throws(OneSignal.Failure) -> OneSignal.ExportSubscriptionsSuccessResponse
         }
     }
 }
 
-extension OneSignal.API.Players.CsvExport: HTTP.Interface {}
+extension OneSignalContracts.API.Players.CsvExport: HTTP.Interface {}
 
-extension OneSignal.API.Players.CsvExport.Create: HTTP.Operation {
+extension OneSignalContracts.API.Players.CsvExport.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "players/csv_export"
-        HTTP.Query.form(OneSignal.API.Players.CsvExport.Request.CreateQuery.self)
-        HTTP.Body.json(OneSignal.API.Players.CsvExport.Request.Create.self)
+        HTTP.Query.form(OneSignalContracts.API.Players.CsvExport.Request.CreateQuery.self)
+        HTTP.Body.json(OneSignalContracts.API.Players.CsvExport.Request.Create.self)
     }
 }
 
-extension OneSignal.API.Players.CsvExport {
+extension OneSignalContracts.API.Players.CsvExport {
     public enum Request {}
 }
 
-extension OneSignal.API.Players.CsvExport.Request {
+extension OneSignalContracts.API.Players.CsvExport.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var appId: String
@@ -48,7 +49,7 @@ extension OneSignal.API.Players.CsvExport.Request {
     }
 }
 
-extension OneSignal.API.Players.CsvExport.Request {
+extension OneSignalContracts.API.Players.CsvExport.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var extraFields: [String]?

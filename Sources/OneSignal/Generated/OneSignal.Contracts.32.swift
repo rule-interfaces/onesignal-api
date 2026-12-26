@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension OneSignal.API {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension OneSignalContracts.API {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Journeys: Journeys.Interface, Sendable {
         public protocol Interface {
-            var schema: OneSignal.API.Journeys.Schema { get }
+            var schema: OneSignalContracts.API.Journeys.Schema { get }
         }
     }
 }
 
-extension OneSignal.API.Journeys: HTTP.Interface {}
+extension OneSignalContracts.API.Journeys: HTTP.Interface {}

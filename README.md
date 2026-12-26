@@ -31,7 +31,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Description
 
-`Sources/OneSignal/Generated` is written from `Tests/Fixtures/openapi.yaml`, version 5.21.0, taken from [onesignal-go-api at 4ba6d1e](https://github.com/OneSignal/onesignal-go-api/blob/4ba6d1e6d57a03bd0b51b04844f0c90c265e3c60/api/openapi.yaml). What the description gets wrong is corrected in `Tests/Fixtures/profile.json`. To write it again:
+`Sources/OneSignal/Generated` and `Sources/OneSignal Types/Generated` are written from `Tests/Fixtures/openapi.yaml`, version 5.21.0, taken from [onesignal-go-api at 4ba6d1e](https://github.com/OneSignal/onesignal-go-api/blob/4ba6d1e6d57a03bd0b51b04844f0c90c265e3c60/api/openapi.yaml). What the description gets wrong is corrected in `Tests/Fixtures/profile.json`. To write it again:
 
 ```
 swift run --traits Generator "OneSignal Generator" generate --description Tests/Fixtures/openapi.yaml
