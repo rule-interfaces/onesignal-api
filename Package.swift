@@ -24,7 +24,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main"),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/openapi", branch: "main", traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]),
         .package(url: "https://github.com/rule-codes/http-client", branch: "main", traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
