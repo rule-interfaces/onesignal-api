@@ -86,5 +86,34 @@
                 _ = try await api.notifications.create(Self.message)
             }
         }
+        @Test(.hang)
+        func `a network that fails and a reply that cannot be read are failures of their own`() async throws {
+            let silent = HTTP.Client(send: { _ throws(HTTP.Client.Error) in throw .unreachable })
+            let empty = HTTP.Client.answered { _ in HTTP.Router.Response(status: .ok, headers: [], content: []) }
+            let unreached = OneSignal.API(over: try OneSignal.client(token: "secret", over: silent))
+            let unread = OneSignal.API(over: try OneSignal.client(token: "secret", over: empty))
+
+            await #expect(throws: OneSignal.Failure.unreachable) { _ = try await unreached.notifications.create(Self.message) }
+            await #expect(throws: OneSignal.Failure.unreadable) { _ = try await unread.notifications.create(Self.message) }
+        }
+
+        @Test(arguments: ["no recipients", nil] as [Swift.String?])
+        func `a refusal is written as the response it is read from`(reason: Swift.String?) throws {
+            let failure = OneSignal.Failure.refused(.badRequest, reason: reason)
+            var response = HTTP.Router.Response(status: .ok, headers: [], content: [])
+
+            try OneSignal.Failure.refusal.serialize(failure, into: &response)
+
+            #expect(response.status == .badRequest)
+            #expect(try OneSignal.Failure.refusal.parse(&response) == failure)
+        }
+
+        @Test
+        func `a failure that is no refusal is written as no response`() {
+            var response = HTTP.Router.Response(status: .ok, headers: [], content: [])
+
+            #expect(throws: HTTP.Router.Error.self) { try OneSignal.Failure.refusal.serialize(.unreachable, into: &response) }
+        }
+
     }
 #endif

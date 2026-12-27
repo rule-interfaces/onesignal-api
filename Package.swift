@@ -118,6 +118,12 @@ let package = Package(
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
+        .testTarget(
+            name: "OneSignal Tests",
+            dependencies: [
+                .target(name: "OneSignal")
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
