@@ -41,7 +41,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Form", package: "form"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
