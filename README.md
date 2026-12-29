@@ -1,12 +1,12 @@
 # onesignal-api
 
-An unofficial interface for the OneSignal API. Not affiliated with OneSignal.
+An unofficial interface for the OneSignal API. Not affiliated with or endorsed by OneSignal.
 
 Use this package when a program sends push messages, mail or texts through OneSignal.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -24,10 +24,6 @@ Module `Either` here has the same name as the one of pointfreeco/swift-prelude; 
 `.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
 
 Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
-
-Module `Lazy` here has the same name as the one of guillermomuntaner/Burritos; to use both, write:
-
-`.product(name: "Burritos", package: "Burritos", moduleAliases: ["Lazy": "BurritosLazy"])`
 
 Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
 
@@ -67,6 +63,20 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ### OneSignal
 
 - `One Signal.API` (typealias)
+- `One Signal.Failure` (enum)
+- `One Signal.Failure.Explanation` (struct)
+- `One Signal.Failure.Refusal` (struct)
+- `One Signal.Failure.Refusal.Body` (typealias)
+- `One Signal.Failure.Refusal.Buffer` (typealias)
+- `One Signal.Failure.Refusal.Failure` (typealias)
+- `One Signal.Failure.Refusal.Input` (typealias)
+- `One Signal.Failure.Refusal.Output` (typealias)
+- `One Signal.Joined` (struct)
+- `One Signal.Joined.Fields` (struct)
+- `One Signal.Joined.Fields.Buffer` (typealias)
+- `One Signal.Joined.Fields.Failure` (typealias)
+- `One Signal.Joined.Fields.Input` (typealias)
+- `One Signal.Joined.Fields.Output` (typealias)
 - `One Signal.Path` (struct)
 - `One Signal.Path.App` (struct)
 - `One Signal.Path.App.Activities` (struct)
@@ -342,14 +352,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `One Signal.EstimateNotificationRecipientsSuccessResponse` (struct)
 - `One Signal.ExportEventsSuccessResponse` (struct)
 - `One Signal.ExportSubscriptionsSuccessResponse` (struct)
-- `One Signal.Failure` (enum)
-- `One Signal.Failure.Explanation` (struct)
-- `One Signal.Failure.Refusal` (struct)
-- `One Signal.Failure.Refusal.Body` (typealias)
-- `One Signal.Failure.Refusal.Buffer` (typealias)
-- `One Signal.Failure.Refusal.Failure` (typealias)
-- `One Signal.Failure.Refusal.Input` (typealias)
-- `One Signal.Failure.Refusal.Output` (typealias)
 - `One Signal.Filter` (struct)
 - `One Signal.FilterExpression` (enum)
 - `One Signal.GenericSuccessBoolResponse` (struct)
@@ -377,12 +379,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `One Signal.InAppMessageTriggerCondition.Kind` (enum)
 - `One Signal.InAppMessageTriggerCondition.Operator` (enum)
 - `One Signal.InAppMessageTriggerSet` (struct)
-- `One Signal.Joined` (struct)
-- `One Signal.Joined.Fields` (struct)
-- `One Signal.Joined.Fields.Buffer` (typealias)
-- `One Signal.Joined.Fields.Failure` (typealias)
-- `One Signal.Joined.Fields.Input` (typealias)
-- `One Signal.Joined.Fields.Output` (typealias)
 - `One Signal.Journey` (struct)
 - `One Signal.Journey.State` (enum)
 - `One Signal.JourneyAudience` (struct)
