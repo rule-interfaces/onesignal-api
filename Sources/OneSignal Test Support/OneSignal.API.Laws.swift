@@ -1,3 +1,4 @@
+import Interface_Test_Support
 public import OneSignal
 
 extension OneSignal.API {
@@ -11,15 +12,8 @@ extension OneSignal.API.Laws {
 
     public static func answers(_ message: OneSignal.API.Notifications.Request.Create, as implementation: OneSignal.API) async -> Bool {
         let client = OneSignal.API(sending: OneSignal.API.served(implementation))
-        return await refusal(of: message, by: implementation) == refusal(of: message, by: client)
-    }
-
-    private static func refusal(of message: OneSignal.API.Notifications.Request.Create, by api: OneSignal.API) async -> OneSignal.Failure? {
-        do throws(OneSignal.Failure) {
+        return await Interface.Laws.alike(implementation, client) { (api: OneSignal.API) async throws(OneSignal.Failure) in
             _ = try await api.notifications.create(message)
-            return nil
-        } catch {
-            return error
         }
     }
 }

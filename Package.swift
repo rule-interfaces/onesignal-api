@@ -85,7 +85,8 @@ let package = Package(
         .target(
             name: "OneSignal Test Support",
             dependencies: [
-                .target(name: "OneSignal")
+                .target(name: "OneSignal"),
+                .product(name: "Interface Test Support", package: "interface"),
             ]
         ),
         .executableTarget(
