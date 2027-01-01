@@ -41,13 +41,13 @@ extension OneSignal.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try OneSignal.Failure.Explanation.coder.serialize(OneSignal.Failure.Explanation(errors: .array([.string(reason)])), into: &text)
+            text = try OneSignal.Failure.Explanation.coder.serialize(OneSignal.Failure.Explanation(errors: .array([.string(reason)])))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
