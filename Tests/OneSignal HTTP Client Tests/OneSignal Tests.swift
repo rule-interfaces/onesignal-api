@@ -25,7 +25,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"one"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"one"}"#))
             }
             let api = OneSignal.API(over: try OneSignal.client(token: "secret", over: network))
 
@@ -39,7 +39,7 @@
             #expect(request.headers[.contentType].first?.text == "application/json")
             #expect(request.headers[.init(unchecked: "Accept")].first?.text == "application/json")
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"app_id":"app","included_segments":["Subscribed Users"],"contents":{"en":"Hello."}}"#
             )
         }
@@ -50,7 +50,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"csv_file_url":"https://example.com/a.csv.gz"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"csv_file_url":"https://example.com/a.csv.gz"}"#))
             }
             let api = OneSignal.API(over: try OneSignal.client(token: "secret", over: network))
 
@@ -68,6 +68,15 @@
             #expect(try OneSignal.API.Laws.reads(call))
         }
 
+        @Test(.hang)
+        func `a notification sent through the wire is answered as the implementation answers it`() async {
+            let implementation = OneSignal.API(sending: { _ in
+                HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"one"}"#))
+            })
+
+            #expect(await OneSignal.API.Laws.answers(Self.message, as: implementation))
+        }
+
         @Test(
             .hang,
             arguments: [
@@ -78,7 +87,7 @@
         )
         func `each shape of error gives its words as the reason`(body: Swift.String) async throws {
             let network = HTTP.Client.answered { _ in
-                HTTP.Router.Response(status: .badRequest, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: .badRequest, headers: [], content: [Byte](utf8: body))
             }
             let api = OneSignal.API(over: try OneSignal.client(token: "secret", over: network))
 
